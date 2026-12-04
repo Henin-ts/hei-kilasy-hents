@@ -249,6 +249,21 @@ public class SubmissionController {
 
         System.out.println("Email de note envoyé à " + row.get("email"));
 
+        // Notification de l'étudiant par SMS
+        String phone = (String) row.get("phone");
+
+        try {
+            String smsText = "Votre note pour « " + title
+                    + " » est disponible : "
+                    + String.format(java.util.Locale.FRANCE, "%.1f", grade)
+                    + "/20.";
+
+            sendSms(phone, smsText);
+
+        } catch (Exception e) {
+            System.err.println("[SMS] Échec de l'envoi : " + e.getMessage());
+        }
+
         Map<String, Object> result = new HashMap<>();
 
         result.put("id", id);
@@ -259,5 +274,10 @@ public class SubmissionController {
         result.put("feedback", feedback);
 
         return ResponseEntity.ok(result);
+    }
+
+    // Simulation de l'envoi SMS
+    private void sendSms(String phoneNumber, String message) {
+        System.out.println("[SMS] " + phoneNumber + " : " + message);
     }
 }
